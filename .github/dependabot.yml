@@ -2,16 +2,12 @@ version: 2
 updates:
   - package-ecosystem: gomod
     directory: "/"
+    target-branch: "upstream"
     open-pull-requests-limit: 5
     schedule:
       interval: weekly
-      day: sunday
-      # UTC
-      time: "12:17"
-    allow:
-      - dependency-type: "all"
     cooldown:
-      default-days: 4
+      default-days: 6
     ignore:
       # htmluibuild is explicitly updated by us
       - dependency-name: "github.com/kopia/htmluibuild"
@@ -37,7 +33,7 @@ updates:
     schedule:
       interval: monthly
     cooldown:
-      default-days: 4
+      default-days: 7
     groups:
       github-actions:
         patterns:
@@ -46,28 +42,3 @@ updates:
       docker:
         patterns:
         - "docker/*"
-  - package-ecosystem: npm
-    directory: "/app"
-    allow:
-      - dependency-type: "all"
-    schedule:
-      interval: monthly
-    cooldown:
-      default-days: 7
-    groups:
-      # create once-per-week PR for all KopiaUI dependency bumps, that usually includes
-      # electron, electron-builder, etc.
-      kopia-ui-npm-dependencies:
-        patterns:
-        - "*"
-    open-pull-requests-limit: 5
-  - package-ecosystem: docker
-    directory: "/tools/docker/"
-    schedule:
-      interval: monthly
-    cooldown:
-      default-days: 4
-    groups:
-      all:
-        patterns:
-        - "*"
