@@ -80,6 +80,7 @@ message GetContentRequest {
 
 message GetContentResponse {
   bytes data = 1;
+  optional bool deleted = 2;
 }
 
 message FlushRequest {
